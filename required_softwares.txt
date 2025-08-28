@@ -1,0 +1,78 @@
+1. Python Environment
+
+Python 3.13 → your base programming language.
+
+pip → to install packages.
+
+2. Libraries / Packages Installed
+
+python -m pip install fastapi uvicorn qiskit qiskit-aer
+
+FastAPI → to create the backend API.
+
+Uvicorn → ASGI server that runs FastAPI.
+
+Qiskit → quantum computing framework.
+
+Qiskit-Aer → high-performance simulator for quantum circuits.
+
+3. Backend (qrng_api.py)
+
+Written in Python using FastAPI.
+
+Provides endpoint:
+
+http://127.0.0.1:8000/generate-otp/{n_digits}
+
+Generates Quantum Random OTP + calculates randomness % (balance & entropy).
+
+You run it with:
+
+python -m uvicorn qrng_api:app --reload
+
+
+4. Frontend (otp.html)
+
+Simple HTML + JavaScript file.
+
+Calls the backend API using fetch().
+
+Displays:
+
+OTP
+
+Digits used
+
+Bits used
+
+Randomness percentages
+
+You just open otp.html in your browser.
+
+5. Flow
+
+Start backend (uvicorn).
+
+Open frontend (otp.html).
+
+Click Generate OTP → frontend calls backend API → backend computes result → frontend displays it.
+
+In Short
+
+You used:
+
+Python 3.13
+
+FastAPI + Uvicorn (for backend API)
+
+Qiskit + Aer (to generate quantum random bits)
+
+HTML + JavaScript (for frontend)
+
+D:\python_1\
+│── qrng_api.py     # Backend (FastAPI + Qiskit)
+│── otp.html        # Frontend (HTML + JS)
+
+To run this go to directory where our backend and frontend present open command prompt and run this command to generate otp:
+ python -m uvicorn qrng_api:app --reload 
+
